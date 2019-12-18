@@ -21,4 +21,11 @@ public class TestController {
         map.put("v", v);
         return map;
     }
+
+    @GetMapping("get")
+    public Map testGet(){
+        Map map = new HashMap();
+        map.put("x", "x");
+        return map;
+    }
 }
