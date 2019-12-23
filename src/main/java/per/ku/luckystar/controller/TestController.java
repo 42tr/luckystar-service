@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import per.ku.luckystar.exception.LuckymoneyException;
+import per.ku.luckystar.mybatis.entity.HistoryStar;
 import per.ku.luckystar.service.StarService;
 import per.ku.luckystar.vo.ResultEnum;
 import per.ku.luckystar.vo.TestVo;
@@ -24,8 +25,7 @@ public class TestController {
         return String.valueOf(id);
     }
 
-
-    @ApiOperation(value="TEST FUNCTION", notes = "Ki Test")
+    @ApiOperation(value="TEST FUNCTION", notes = "Ki test")
     @GetMapping("test")
     public Map<String, String> test(TestVo testVo, int v){
         Map<String, String> map = new HashMap<>();

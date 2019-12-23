@@ -7,5 +7,5 @@ import per.ku.luckystar.mybatis.entity.Star;
 @Mapper
 @Component
 public interface StarMapper {
-    Star qryStarByName(Star star);
+    Star qryStar(Star star);
 }

@@ -3,21 +3,51 @@ package per.ku.luckystar.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import per.ku.luckystar.crawler.Crawler;
+import per.ku.luckystar.mybatis.dao.HistoryStarMapper;
 import per.ku.luckystar.mybatis.dao.StarMapper;
+import per.ku.luckystar.mybatis.entity.HistoryStar;
 import per.ku.luckystar.mybatis.entity.Star;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @Service
 @Transactional
 public class StarServiceImpl implements StarService {
     @Autowired
     private StarMapper starMapper;
+    @Autowired
+    private HistoryStarMapper historyStarMapper;
 
     @Override
     public Integer qryStarId(){
         Star star = new Star();
         star.setStarName("longzu");
         star.setStarId(2);
-        int id = starMapper.qryStarByName(star).getStarId();
+        int id = starMapper.qryStar(star).getStarId();
         return id;
+    }
+
+    @Override
+    public Map<String, String> qryUpdateChapter(Integer userId, Integer starId){
+        HistoryStar historyStar = new HistoryStar();
+        historyStar.setUserId(userId);
+        historyStar.setStarId(starId);
+        HistoryStar historyStarInfo = historyStarMapper.qryHistoryStar(historyStar);
+        Map<String, String> latestChapterInfo = new HashMap<>();
+        // TODO add the logic of other star
+        if (starId==1){
+            latestChapterInfo = Crawler.getLongzuLatestChapter();
+        }
+        String latestChapter = latestChapterInfo.get("chapter");
+        String latestChapterHref = latestChapterInfo.get("href");
+        boolean isLatestChapter = historyStarInfo==null?true:!latestChapter.equals(historyStarInfo.getChapter());
+
+        Map<String, String> resultMap = new HashMap<>();
+        resultMap.put("isUpdate", String.valueOf(isLatestChapter));
+        resultMap.put("chapter", latestChapter);
+        resultMap.put("href", latestChapterHref);
+        return resultMap;
     }
 }

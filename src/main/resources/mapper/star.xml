@@ -7,7 +7,7 @@
         <result column="star_name" property="starName" jdbcType="VARCHAR" />
     </resultMap>
 
-    <select id="qryStarByName" parameterType="Map" resultMap="StarMap">
+    <select id="qryStar" parameterType="Map" resultMap="StarMap">
         select *
         from star
         where 1=1
