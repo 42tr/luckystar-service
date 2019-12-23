@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="per.ku.luckystar.mybatis.dao.StarMapper">
+
+    <resultMap type="Star" id="StarMap">
+        <id column="star_id" property="starId" jdbcType="INTEGER" />
+        <result column="star_name" property="starName" jdbcType="VARCHAR" />
+    </resultMap>
+
+    <select id="qryStarByName" parameterType="Map" resultMap="StarMap">
+        select *
+        from star
+        where 1=1
+        <if test="starName!=null and starName!=''">
+            and star_name = #{starName}
+        </if>
+        <if test="starId!=null and starId!=0">
+            and star_id = #{starId}
+        </if>
+    </select>
+
+</mapper>

@@ -1,2 +1,15 @@
 server:
   port: 9000
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://119.29.237.17:3306/luckystar?serverTimezone=Asia/Shanghai&characterEncoding=utf-8
+    username: kisia
+    password: kisia#123
+
+mybatis:
+  type-aliases-package: per.ku.luckystar.mybatis.entity
+  mapperLocations: classpath:mapper/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

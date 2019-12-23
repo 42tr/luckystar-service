@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="per.ku.luckystar.mybatis.dao.UserMapper">
+
+    <resultMap type="User" id="UserMap">
+        <id column="user_id" property="userId" jdbcType="INTEGER" />
+        <result column="user_name" property="userName" jdbcType="VARCHAR" />
+        <result column="password" property="password" jdbcType="VARCHAR" />
+    </resultMap>
+
+    <select id="qryStarByName" parameterType="Map" resultMap="UserMap">
+        select *
+        from user
+        where 1=1
+        <if test="starName!=null">
+            and user_name = #{userName}
+        </if>
+        <if test="password!=null">
+            and password = #{password}
+        </if>
+    </select>
+
+</mapper>
