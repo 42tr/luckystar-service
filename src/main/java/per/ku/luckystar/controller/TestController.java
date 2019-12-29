@@ -4,10 +4,8 @@ import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import per.ku.luckystar.exception.LuckymoneyException;
-import per.ku.luckystar.mybatis.entity.HistoryStar;
 import per.ku.luckystar.service.StarService;
-import per.ku.luckystar.vo.ResultEnum;
+import per.ku.luckystar.tool.RedisUtil;
 import per.ku.luckystar.vo.TestVo;
 
 import java.util.HashMap;
@@ -18,6 +16,8 @@ import java.util.Map;
 public class TestController {
     @Autowired
     private StarService starService;
+    @Autowired
+    private RedisUtil redisUtil;
 
     @GetMapping("mybatis")
     public String qryStarId(){
@@ -42,9 +42,23 @@ public class TestController {
         return map;
     }
 
-    @GetMapping("get2")
-    public Map testGet2(){
-        throw new LuckymoneyException(ResultEnum.UNKNOWN_ERROR);
+    @GetMapping("redis")
+    public Map testRedis(){
+        String str = (String) redisUtil.get("caches1");
+        redisUtil.set("k", "kiss", 30);
+        redisUtil.set("v", "vi");
+        Map map = new HashMap();
+        map.put("x", str);
+        return map;
     }
+
+    @GetMapping("redisTime")
+    public Long redisTime(String key){
+        System.out.println(key);
+        Long time = redisUtil.getExpire(key);
+        return time;
+    }
+
+
 
 }

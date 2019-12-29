@@ -8,4 +8,6 @@ import per.ku.luckystar.mybatis.entity.User;
 @Component
 public interface UserMapper {
     User qryUser(User user);
+
+    void create(User user);
 }

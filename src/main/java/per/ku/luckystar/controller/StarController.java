@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import per.ku.luckystar.service.StarService;
 
-import java.util.Map;
+import java.util.List;
 
 @RestController
 public class StarController {
@@ -13,10 +13,9 @@ public class StarController {
     private StarService starService;
 
     @GetMapping("qryUpdateChapter")
-    public Map<String, String> qryUpdateChapter(){
+    public List qryUpdateChapter(){
         Integer userId = 1;
         Integer starId = 1;
-        Map<String, String> result = starService.qryUpdateChapter(userId, starId);
-        return result;
+        return starService.qryUpdateChapter(userId, starId);
     }
 }

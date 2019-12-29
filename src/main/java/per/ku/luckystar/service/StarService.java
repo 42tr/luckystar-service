@@ -1,9 +1,9 @@
 package per.ku.luckystar.service;
 
-import java.util.Map;
+import java.util.List;
 
 public interface StarService {
     Integer qryStarId();
 
-    Map<String, String> qryUpdateChapter(Integer userId, Integer starId);
+    List qryUpdateChapter(Integer userId, Integer starId);
 }

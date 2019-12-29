@@ -8,6 +8,13 @@ public class Result<T> {
     private String msg;
     private T data;
 
+    private Result(){}
+
+    private Result(Integer code, String msg){
+        this.code = code;
+        this.msg = msg;
+    }
+
     public static Result success(Object...data){
         Result result = new Result();
         result.setCode(ResultEnum.SUCCESS.getCode());
@@ -24,5 +31,9 @@ public class Result<T> {
         result.setCode(code);
         result.setMsg(msg);
         return result;
+    }
+
+    public static Result error(ResultEnum resultEnum){
+        return new Result(resultEnum.getCode(), resultEnum.getMsg());
     }
 }

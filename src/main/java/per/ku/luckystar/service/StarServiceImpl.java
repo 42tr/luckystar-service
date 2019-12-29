@@ -9,7 +9,9 @@ import per.ku.luckystar.mybatis.dao.StarMapper;
 import per.ku.luckystar.mybatis.entity.HistoryStar;
 import per.ku.luckystar.mybatis.entity.Star;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -30,7 +32,7 @@ public class StarServiceImpl implements StarService {
     }
 
     @Override
-    public Map<String, String> qryUpdateChapter(Integer userId, Integer starId){
+    public List qryUpdateChapter(Integer userId, Integer starId){
         HistoryStar historyStar = new HistoryStar();
         historyStar.setUserId(userId);
         historyStar.setStarId(starId);
@@ -48,6 +50,9 @@ public class StarServiceImpl implements StarService {
         resultMap.put("isUpdate", String.valueOf(isLatestChapter));
         resultMap.put("chapter", latestChapter);
         resultMap.put("href", latestChapterHref);
-        return resultMap;
+
+        List resultList = new ArrayList();
+        resultList.add(resultMap);
+        return resultList;
     }
 }

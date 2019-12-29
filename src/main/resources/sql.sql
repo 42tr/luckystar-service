@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS `star`(
 
 CREATE TABLE IF NOT EXISTS `user`(
    `user_id` INT UNSIGNED AUTO_INCREMENT,
+   `user_code` VARCHAR(20) NOT NULL,
    `user_name` VARCHAR(100) NOT NULL,
    `password` VARCHAR(20) NOT NULL,
    PRIMARY KEY ( `user_id` )
