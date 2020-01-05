@@ -9,6 +9,6 @@ public class CommonUtil {
         Date date = new Date();
         DateFormat df = new SimpleDateFormat("yyyy/MM/dd HH:mm:ss");
         String str = df.format(date);
-        return DESUtil.getEncryptString(userCode+str);
+        return MD5.getMd5(userCode+str);
     }
 }

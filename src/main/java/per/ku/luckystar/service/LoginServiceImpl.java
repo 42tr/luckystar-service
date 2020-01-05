@@ -2,9 +2,12 @@ package per.ku.luckystar.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+import per.ku.luckystar.exception.LuckystarException;
 import per.ku.luckystar.mybatis.dao.UserMapper;
 import per.ku.luckystar.mybatis.entity.User;
 import per.ku.luckystar.tool.RedisUtil;
+import per.ku.luckystar.vo.ResultEnum;
 import per.ku.luckystar.vo.UserInfo;
 
 @Service
@@ -15,19 +18,20 @@ public class LoginServiceImpl implements LoginService {
     private RedisUtil redisUtil;
 
     @Override
-    public boolean login(UserInfo userInfo) {
+    public String login(UserInfo userInfo) {
         try {
             User user = new User();
             user.setUserCode(userInfo.getUserCode());
             user.setPassword(userInfo.getPassword());
             user = userMapper.qryUser(user);
             if (user != null) {
+                user.setPassword(null);
                 redisUtil.set(userInfo.getToken(), user, 2 * 60 * 60);
-                return true;
+                return user.getUserName();
             }
-            return false;
+            return null;
         } catch (Exception e) {
-            return false;
+            return null;
         }
     }
 
@@ -45,10 +49,13 @@ public class LoginServiceImpl implements LoginService {
     }
 
     @Override
-    public boolean isLogin(String token) {
+    public boolean isLoginStatus(String token) {
+        if (StringUtils.isEmpty(token)){
+            throw new LuckystarException(ResultEnum.NOT_LOGIN);
+        }
         Long expire = redisUtil.getExpire(token);
         if (expire == -2) {
-            return false;
+            throw new LuckystarException(ResultEnum.NOT_LOGIN);
         }
         // 如果小于半小时则重新赋值为2小时
         if (expire < 30 * 60) {

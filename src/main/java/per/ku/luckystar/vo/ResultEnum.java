@@ -4,7 +4,7 @@ package per.ku.luckystar.vo;
 public enum ResultEnum {
     SUCCESS(0, "成功"),
     UNKNOWN_ERROR(-1, "未知错误"),
-    NOT_LOGIN(-2, "未登录"),
+    NOT_LOGIN(-2, "请先登录"),
     LOGIN_ERROR(-3, "账号或密码错误")
     ;
     private Integer code;

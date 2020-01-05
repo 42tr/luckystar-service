@@ -1,16 +1,13 @@
 package per.ku.luckystar.tool;
 
-
-import java.security.Key;
-import java.security.SecureRandom;
+import java.security.NoSuchAlgorithmException;
+import java.util.Locale;
 
 import javax.crypto.Cipher;
-import javax.crypto.KeyGenerator;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import sun.misc.BASE64Decoder;
-import sun.misc.BASE64Encoder;
+import javax.crypto.NoSuchPaddingException;
+import javax.crypto.SecretKey;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.DESKeySpec;
 
 /**
  * DES是一种对称加密算法，所谓对称加密算法:加密和解密使用相同的秘钥的算法
@@ -18,87 +15,96 @@ import sun.misc.BASE64Encoder;
  *
  */
 public class DESUtil {
-    private static final Logger logger = LoggerFactory.getLogger(DESUtil.class);
-
-    private static Key key;
-    //设置秘钥key
-    private static String KEY_STR="Ki1055894396";
-    private static String CHARSETNAME="UTF-8";
-    private static String ALGORITHM="DES";
-
-    static{
-        try{
-            //生成DES算法对象
-            KeyGenerator generator=KeyGenerator.getInstance(ALGORITHM);
-            //运用SHA1安全策略
-            SecureRandom secureRandom=SecureRandom.getInstance("SHA1PRNG");
-            //设置上密钥种子
-            secureRandom.setSeed(KEY_STR.getBytes());
-            //初始化基于SHA1的算法对象
-            generator.init(secureRandom);
-            //生成密钥对象
-            key=generator.generateKey();
-            generator=null;
-        }catch(Exception e){
-            throw new RuntimeException(e);
-        }
-    }
-
+    private static String KEY = "Ki1055894396";
     /**
-     * 获取加密的信息
-     * @param str
-     * @return
-     */
-    public static String getEncryptString(String str){
-        //基于BASE64编码，接收byte[]并转换成String
-        BASE64Encoder base64Encoder=new BASE64Encoder();
-        try {
-            // 按UTF8编码
-            byte[] bytes = str.getBytes(CHARSETNAME);
-            // 获取加密对象
-            Cipher cipher = Cipher.getInstance(ALGORITHM);
-            // 初始化密码信息
-            cipher.init(Cipher.ENCRYPT_MODE, key);
-            // 加密
-            byte[] doFinal = cipher.doFinal(bytes);
-            // byte[]to encode好的String并返回
-            return base64Encoder.encode(doFinal);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    /**
-     * 获取解密之后的信息
+     * DES解密
      *
-     * @param str
-     * @return
+     * @param secretData 密码字符串
+     * @param secretKey  解密密钥
+     * @return 原始字符串
+     * @throws Exception
      */
-    public static String getDecryptString(String str) {
-        // 基于BASE64编码，接收byte[]并转换成String
-        BASE64Decoder base64decoder = new BASE64Decoder();
+    private static final String DES_ALGORITHM = "DES";
+
+    public static String decryption(String secretData) {
         try {
-            // 将字符串decode成byte[]
-            byte[] bytes = base64decoder.decodeBuffer(str);
-            // 获取解密对象
-            Cipher cipher = Cipher.getInstance(ALGORITHM);
-            // 初始化解密信息
-            cipher.init(Cipher.DECRYPT_MODE, key);
-            // 解密
-            byte[] doFinal = cipher.doFinal(bytes);
-            // 返回解密之后的信息
-            return new String(doFinal, CHARSETNAME);
+            return decryption(secretData, KEY);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            return null;
+        }
+
+    }
+
+    public static String decryption(String secretData, String secretKey) throws Exception {
+        Cipher cipher = null;
+        try {
+            cipher = Cipher.getInstance("DES/ECB/NoPadding");
+            cipher.init(Cipher.DECRYPT_MODE, generateKey(secretKey));
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+            throw new Exception("NoSuchAlgorithmException", e);
+        } catch (NoSuchPaddingException e) {
+            e.printStackTrace();
+            throw new Exception("NoSuchPaddingException", e);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        try {
+
+            byte[] buf = cipher.doFinal(hexStr2Bytes(secretData));
+            int num = 0;
+            for (byte b: buf) {
+                String name = b+"";
+                if (name.length() == 1) {
+                    num++;
+                }
+            }
+
+            byte[] bytes = new byte[buf.length-num];
+            for (int i =0; i < buf.length; i++) {
+                String name = buf[i]+"";
+                if (name.length() != 1) {
+                    bytes[i] = buf[i];
+                }
+            }
+
+            return new String(bytes, "utf-8");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new Exception("IllegalBlockSizeException", e);
         }
     }
 
-    public static void main(String[] args) {
-        //加密
-        logger.info(getEncryptString("root"));//WnplV/ietfQ=
-        logger.info(getEncryptString("123456"));//QAHlVoUc49w=
-        //解密
-        logger.info(getDecryptString(getEncryptString("root")));//root
-        logger.info(getDecryptString(getEncryptString("123456")));//123456
+    private static byte[] hexStr2Bytes(String src) {
+        /*对输入值进行规范化整理*/
+        src = src.trim().replace(" ", "").toUpperCase(Locale.US);
+        //处理值初始化
+        int m, n;
+        int iLen = src.length() / 2; //计算长度
+        byte[] ret = new byte[iLen]; //分配存储空间
+
+        for (int i = 0; i < iLen; i++) {
+            m = i * 2 + 1;
+            n = m + 1;
+            ret[i] = (byte) (Integer.decode("0X" + src.substring(i * 2, m) + src.substring(m, n)) & 0xFF);
+        }
+        return ret;
+    }
+
+    /**
+     * 获取密钥
+     */
+    private static SecretKey generateKey(String secretKey) throws Exception {
+        SecretKeyFactory keyFactory = SecretKeyFactory.getInstance(DES_ALGORITHM);
+        DESKeySpec keySpec = new DESKeySpec(secretKey.getBytes());
+        keyFactory.generateSecret(keySpec);
+        return keyFactory.generateSecret(keySpec);
+    }
+
+    public static void main(String[] args) throws Exception {
+        String str = "e615f5d1cb3e24a6bf6a21923181f102cfbc5e545a829cc950a5f1503950f668220f347c6b23ec51";
+        System.out.println(decryption(str));
     }
 }

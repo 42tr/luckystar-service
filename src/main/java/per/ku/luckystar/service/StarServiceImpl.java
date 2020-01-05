@@ -55,4 +55,6 @@ public class StarServiceImpl implements StarService {
         resultList.add(resultMap);
         return resultList;
     }
+
+
 }
