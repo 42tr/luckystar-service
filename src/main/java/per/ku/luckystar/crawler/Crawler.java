@@ -98,9 +98,7 @@ public class Crawler {
             beforeChapterName = stringStringMap.get("title");
         }
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("data", qryChapterImages(comicId, beforeChapterId));
-        map.put("chapterId", beforeChapterId);
+        Map<String, Object> map = qryChapterImages(comicId, beforeChapterId);
         map.put("chapterName", beforeChapterName);
         return map;
     }
@@ -117,9 +115,7 @@ public class Crawler {
             beforeChapterId = stringStringMap.get("chapterId");
         }
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("data", qryChapterImages(comicId, afterChapterId));
-        map.put("chapterId", afterChapterId);
+        Map<String, Object> map = qryChapterImages(comicId, afterChapterId);
         map.put("chapterName", afterChapterName);
         return map;
     }
