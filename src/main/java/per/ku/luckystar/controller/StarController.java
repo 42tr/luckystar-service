@@ -10,6 +10,7 @@ import per.ku.luckystar.service.LoginService;
 import per.ku.luckystar.service.StarService;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -21,6 +22,13 @@ public class StarController {
     @Autowired
     private LoginService loginService;
 
+    private static Map<String, String> comic2Id = new HashMap<>();
+    {
+        comic2Id.put("DouPoCangQiong", "49733");
+        comic2Id.put("WuDongQianKun", "209107");
+        comic2Id.put("DaZhuZai", "211516");
+    }
+
     @GetMapping("qryUpdateChapter")
     public List qryUpdateChapter() {
         Integer userId = 1;
@@ -28,13 +36,10 @@ public class StarController {
         return starService.qryUpdateChapter(userId, starId);
     }
 
-    @GetMapping("qryDoupoChapter")
-    public List<Map<String, String>> qryDoupoChapter(HttpServletRequest request) {
+    @GetMapping("qryChapter")
+    public List<Map<String, String>> qryChapter(String comic) {
 
-        String token = request.getHeader("token");
-        User user = loginService.getUserInfo(token);
-        System.out.println(user);
-        return Crawler.qryComicChapter("49733");
+        return Crawler.qryComicChapter(comic2Id.get(comic));
     }
 
     @GetMapping("qryComicChapter")
@@ -42,19 +47,19 @@ public class StarController {
         return Crawler.qryComicChapter(comicId);
     }
 
-    @GetMapping("qryDoupoChapterImages")
-    public Map<String, Object> qryDoupoChapterImages(String chapterId) {
-        return Crawler.qryChapterImages("49733", chapterId);
+    @GetMapping("qryChapterImages")
+    public Map<String, Object> qryChapterImages(String comic, String chapterId) {
+        return Crawler.qryChapterImages(comic2Id.get(comic), chapterId);
     }
 
-    @GetMapping("qryDoupoChapterImagesBefore")
-    public Map<String, Object> qryDoupoChapterImagesBefore(String chapterId) {
-        return Crawler.qryChapterImagesBefore("49733", chapterId);
+    @GetMapping("qryChapterImagesBefore")
+    public Map<String, Object> qryChapterImagesBefore(String comic, String chapterId) {
+        return Crawler.qryChapterImagesBefore(comic2Id.get(comic), chapterId);
     }
 
-    @GetMapping("qryDoupoChapterImagesAfter")
-    public Map<String, Object> qryDoupoChapterImagesAfter(String chapterId) {
-        return Crawler.qryChapterImagesAfter("49733", chapterId);
+    @GetMapping("qryChapterImagesAfter")
+    public Map<String, Object> qryChapterImagesAfter(String comic, String chapterId) {
+        return Crawler.qryChapterImagesAfter(comic2Id.get(comic), chapterId);
     }
 
     @GetMapping("searchComic")
