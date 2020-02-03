@@ -67,14 +67,13 @@ public class Crawler {
         return map;
     }
 
-    public static List<Map<String, String>> qryChapterImages(String comicId, String chapterId) {
-        List<Map<String, String>> list = new ArrayList<>();
-
+    public static Map<String, Object> qryChapterImages(String comicId, String chapterId) {
         String url = "https://www.mkzhan.com/" + comicId + "/" + chapterId + ".html";
         String html = HttpTool.getHttpStr(url);
         Document document = Jsoup.parse(html);
         int id = 0;
         Elements imgs = document.getElementsByClass("lazy-read");
+        List<Map<String, String>> list = new ArrayList<>();
         for (Element img : imgs) {
             Map map = new HashMap();
             map.put("src", img.attr("data-src"));
@@ -82,7 +81,10 @@ public class Crawler {
             list.add(map);
         }
 
-        return list;
+        Map<String, Object> map = new HashMap<>();
+        map.put("data", list);
+        map.put("chapterId", chapterId);
+        return map;
     }
 
     public static Map<String, Object> qryChapterImagesBefore(String comicId, String chapterId) {

@@ -43,8 +43,7 @@ public class StarController {
     }
 
     @GetMapping("qryDoupoChapterImages")
-    public List<Map<String, String>> qryDoupoChapterImages(String chapterId) {
-
+    public Map<String, Object> qryDoupoChapterImages(String chapterId) {
         return Crawler.qryChapterImages("49733", chapterId);
     }
 
