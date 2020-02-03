@@ -4,7 +4,9 @@
 
     <resultMap type="Star" id="StarMap">
         <id column="star_id" property="starId" jdbcType="INTEGER" />
+        <result column="star_code" property="starCode" jdbcType="VARCHAR" />
         <result column="star_name" property="starName" jdbcType="VARCHAR" />
+        <result column="star_source" property="starSource" jdbcType="VARCHAR" />
     </resultMap>
 
     <select id="qryStar" parameterType="Map" resultMap="StarMap">

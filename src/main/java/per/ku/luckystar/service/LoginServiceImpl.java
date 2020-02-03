@@ -63,4 +63,8 @@ public class LoginServiceImpl implements LoginService {
         }
         return true;
     }
+
+    public User getUserInfo(String token) {
+        return (User) redisUtil.get(token);
+    }
 }

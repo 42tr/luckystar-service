@@ -1,6 +1,7 @@
 CREATE TABLE IF NOT EXISTS `star`(
    `star_id` INT UNSIGNED AUTO_INCREMENT,
    `star_name` VARCHAR(100) NOT NULL,
+   `star_source` VARCHAR(45) NOT NULL,
    PRIMARY KEY ( `star_id` )
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;
 

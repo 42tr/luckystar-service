@@ -32,12 +32,11 @@ public class Crawler {
         System.out.println(map.get("href"));
     }
 
-    public static List<Map<String, String>> getDoupoChapter() {
+    public static List<Map<String, String>> qryComicChapter(String comicId) {
         List<Map<String, String>> list = new ArrayList<>();
 
-        String url = "https://comic.mkzcdn.com/chapter/?comic_id=49733";
+        String url = "https://comic.mkzcdn.com/chapter/?comic_id=" + comicId;
         String data = HttpTool.getHttpStr(url);
-        System.out.println(data);
         JSONObject jsonObject = JSONObject.parseObject(data);
         if (jsonObject.get("code").equals("200")) {
             JSONArray datas = jsonObject.getJSONArray("data");
@@ -52,10 +51,26 @@ public class Crawler {
         return list;
     }
 
-    public static List<Map<String, String>> qryDoupoChapterImages(String chapterId) {
+    public static Map<String, String> qryLatestComicChapter(String comicId) {
+        Map<String, String> map = new HashMap();
+
+        String url = "https://comic.mkzcdn.com/chapter/?comic_id=" + comicId;
+        String data = HttpTool.getHttpStr(url);
+        JSONObject jsonObject = JSONObject.parseObject(data);
+        if (jsonObject.get("code").equals("200")) {
+            JSONArray datas = jsonObject.getJSONArray("data");
+            JSONObject latestChapter = (JSONObject) datas.get(datas.size()-1);
+            map.put("chapterId", (String) latestChapter.get("chapter_id"));
+            map.put("title", (String) latestChapter.get("title"));
+        }
+
+        return map;
+    }
+
+    public static List<Map<String, String>> qryChapterImages(String comicId, String chapterId) {
         List<Map<String, String>> list = new ArrayList<>();
 
-        String url = "https://www.mkzhan.com/49733/" + chapterId + ".html";
+        String url = "https://www.mkzhan.com/" + comicId + "/" + chapterId + ".html";
         String html = HttpTool.getHttpStr(url);
         Document document = Jsoup.parse(html);
         int id = 0;
@@ -70,8 +85,8 @@ public class Crawler {
         return list;
     }
 
-    public static Map<String, Object> qryDoupoChapterImagesBefore(String chapterId) {
-        List<Map<String, String>> list = getDoupoChapter();
+    public static Map<String, Object> qryChapterImagesBefore(String comicId, String chapterId) {
+        List<Map<String, String>> list = qryComicChapter(comicId);
         String beforeChapterId = null, beforeChapterName=null;
         for (Map<String, String> stringStringMap : list) {
             if (stringStringMap.get("chapterId").equals(chapterId)) {
@@ -82,14 +97,14 @@ public class Crawler {
         }
 
         Map<String, Object> map = new HashMap<>();
-        map.put("data", qryDoupoChapterImages(beforeChapterId));
+        map.put("data", qryChapterImages(comicId, beforeChapterId));
         map.put("chapterId", beforeChapterId);
         map.put("chapterName", beforeChapterName);
         return map;
     }
 
-    public static Map<String, Object> qryDoupoChapterImagesAfter(String chapterId) {
-        List<Map<String, String>> list = getDoupoChapter();
+    public static Map<String, Object> qryChapterImagesAfter(String comicId, String chapterId) {
+        List<Map<String, String>> list = qryComicChapter(comicId);
         String beforeChapterId = null, afterChapterId = null, afterChapterName = null;
         for (Map<String, String> stringStringMap : list) {
             if (chapterId.equals(beforeChapterId)) {
@@ -101,10 +116,32 @@ public class Crawler {
         }
 
         Map<String, Object> map = new HashMap<>();
-        map.put("data", qryDoupoChapterImages(afterChapterId));
+        map.put("data", qryChapterImages(comicId, afterChapterId));
         map.put("chapterId", afterChapterId);
         map.put("chapterName", afterChapterName);
         return map;
+    }
+
+    public static List<Map<String, String>> searchComic(String comicName) {
+        List<Map<String, String>> list = new ArrayList<>();
+
+        String url = "https://www.mkzhan.com/search/?keyword=" + comicName;
+        String html = HttpTool.getHttpStr(url);
+        Document document = Jsoup.parse(html);
+        Elements elements = document.getElementsByClass("common-comic-item");
+        for (Element element : elements) {
+            Map<String, String> map = new HashMap<>();
+            map.put("comicId", element.attr("data-cid"));
+            Element comic = element.getElementsByTag("img").get(0);
+            map.put("src", comic.attr("data-src"));
+            map.put("name", comic.attr("alt"));
+            Element latestChapter = element.getElementsByClass("hl").get(0);
+            map.put("latestChapterId", latestChapter.attr("href"));
+            map.put("latestChapter", latestChapter.text());
+            list.add(map);
+        }
+
+        return list;
     }
 
 }

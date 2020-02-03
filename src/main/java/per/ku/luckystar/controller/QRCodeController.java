@@ -9,8 +9,8 @@ import per.ku.luckystar.qrcode.QRCodeUtil;
 @CrossOrigin
 public class QRCodeController {
 
-    @GetMapping("/GetQRCode")
-    public String get(String msg) throws Exception {
+    @GetMapping("/getQRCode")
+    public String getQRCode(String msg) throws Exception {
         return QRCodeUtil.getQRCode(msg);
     }
 }

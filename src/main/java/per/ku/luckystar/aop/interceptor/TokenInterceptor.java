@@ -2,11 +2,9 @@ package per.ku.luckystar.aop.interceptor;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
 import org.springframework.web.servlet.HandlerInterceptor;
 import org.springframework.web.servlet.ModelAndView;
 import per.ku.luckystar.service.LoginService;
-import per.ku.luckystar.tool.RedisUtil;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -14,8 +12,6 @@ import java.util.Map;
 
 @Component
 public class TokenInterceptor implements HandlerInterceptor {
-    @Autowired
-    private RedisUtil redisUtil;
     @Autowired
     private LoginService loginService;
 
@@ -25,8 +21,11 @@ public class TokenInterceptor implements HandlerInterceptor {
         System.out.println("=============呜呜啦啦，进入拦截器了=================================");
 
         String token = request.getHeader("token");
-        String Accept = request.getHeader("Accept");
-//        Map map = request.getParameterMap();
+        System.out.println(token + "[**token]");
+//        System.out.println(token);
+//        String Accept = request.getHeader("Accept");
+//        System.out.println(Accept);
+        Map map = request.getParameterMap();
 //        request.get
 //        return loginService.isLoginStatus(token);
         return true;
