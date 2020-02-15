@@ -27,6 +27,7 @@ public class StarController {
         comic2Id.put("DouPoCangQiong", "49733");
         comic2Id.put("WuDongQianKun", "209107");
         comic2Id.put("DaZhuZai", "211516");
+        comic2Id.put("TouXingJiuYueTian", "43");
     }
 
     @GetMapping("qryUpdateChapter")
