@@ -108,7 +108,7 @@ public class Crawler {
         for (Map<String, String> stringStringMap : list) {
             if (chapterId.equals(beforeChapterId)) {
                 afterChapterId = stringStringMap.get("chapterId");
-                afterChapterName = stringStringMap.get("chapterName");
+                afterChapterName = stringStringMap.get("title");
                 break;
             }
             beforeChapterId = stringStringMap.get("chapterId");
