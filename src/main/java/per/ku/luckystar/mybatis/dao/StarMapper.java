@@ -4,8 +4,12 @@ import org.apache.ibatis.annotations.Mapper;
 import org.springframework.stereotype.Component;
 import per.ku.luckystar.mybatis.entity.Star;
 
+import java.util.List;
+
 @Mapper
 @Component
 public interface StarMapper {
-    Star qryStar(Star star);
+    List<Star> qryStar(Star star);
+
+    int updateChapter(Star star);
 }

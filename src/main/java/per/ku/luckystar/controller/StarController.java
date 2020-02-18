@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import per.ku.luckystar.crawler.Crawler;
+import per.ku.luckystar.mybatis.entity.Star;
 import per.ku.luckystar.mybatis.entity.User;
 import per.ku.luckystar.service.LoginService;
 import per.ku.luckystar.service.StarService;
@@ -22,25 +23,10 @@ public class StarController {
     @Autowired
     private LoginService loginService;
 
-    private static Map<String, String> comic2Id = new HashMap<>();
-    {
-        comic2Id.put("DouPoCangQiong", "49733");
-        comic2Id.put("WuDongQianKun", "209107");
-        comic2Id.put("DaZhuZai", "211516");
-        comic2Id.put("TouXingJiuYueTian", "43");
-    }
-
-    @GetMapping("qryUpdateChapter")
-    public List qryUpdateChapter() {
-        Integer userId = 1;
-        Integer starId = 1;
-        return starService.qryUpdateChapter(userId, starId);
-    }
-
     @GetMapping("qryChapter")
-    public List<Map<String, String>> qryChapter(String comic) {
+    public List<Map<String, String>> qryChapter(String comicId) {
 
-        return Crawler.qryComicChapter(comic2Id.get(comic));
+        return Crawler.qryComicChapter(comicId);
     }
 
     @GetMapping("qryComicChapter")
@@ -49,18 +35,24 @@ public class StarController {
     }
 
     @GetMapping("qryChapterImages")
-    public Map<String, Object> qryChapterImages(String comic, String chapterId) {
-        return Crawler.qryChapterImages(comic2Id.get(comic), chapterId);
+    public Map<String, Object> qryChapterImages(HttpServletRequest request, String comicId, String chapterId) {
+        Map<String, Object> map = Crawler.qryChapterImages(comicId, chapterId);
+        updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"));
+        return map;
     }
 
     @GetMapping("qryChapterImagesBefore")
-    public Map<String, Object> qryChapterImagesBefore(String comic, String chapterId) {
-        return Crawler.qryChapterImagesBefore(comic2Id.get(comic), chapterId);
+    public Map<String, Object> qryChapterImagesBefore(HttpServletRequest request, String comicId, String chapterId) {
+        Map<String, Object> map = Crawler.qryChapterImagesBefore(comicId, chapterId);
+        updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"));
+        return map;
     }
 
     @GetMapping("qryChapterImagesAfter")
-    public Map<String, Object> qryChapterImagesAfter(String comic, String chapterId) {
-        return Crawler.qryChapterImagesAfter(comic2Id.get(comic), chapterId);
+    public Map<String, Object> qryChapterImagesAfter(HttpServletRequest request, String comicId, String chapterId) {
+        Map<String, Object> map = Crawler.qryChapterImagesAfter(comicId, chapterId);
+        updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"));
+        return map;
     }
 
     @GetMapping("searchComic")
@@ -70,14 +62,26 @@ public class StarController {
 
     @GetMapping("qryStars")
     public List<Map<String, String>> qryStars(HttpServletRequest request) {
+        Integer userId = getUserId(request);
+        return starService.qryStars(userId);
+    }
+
+    private Integer getUserId(HttpServletRequest request) {
         String token = request.getHeader("token");
         User user = loginService.getUserInfo(token);
         if (user == null)
             return null;
 
-        Integer userId = user.getUserId();
+        return user.getUserId();
+    }
 
-        return starService.qryStars(userId);
+    private void updateChapter(Integer userId, String starCode, String chapterId, String chapterName) {
+        Star star = new Star();
+        star.setUserId(userId);
+        star.setStarCode(starCode);
+        star.setChapterId(chapterId);
+        star.setChapterName(chapterName);
+        starService.updateChapter(star);
     }
 
 }

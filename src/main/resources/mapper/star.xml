@@ -4,7 +4,10 @@
 
     <resultMap type="Star" id="StarMap">
         <id column="star_id" property="starId" jdbcType="INTEGER" />
+        <result column="user_id" property="userId" jdbcType="INTEGER" />
         <result column="star_code" property="starCode" jdbcType="VARCHAR" />
+        <result column="chapter_Id" property="chapterId" jdbcType="VARCHAR" />
+        <result column="chapter_name" property="chapterName" jdbcType="VARCHAR" />
         <result column="star_name" property="starName" jdbcType="VARCHAR" />
         <result column="star_source" property="starSource" jdbcType="VARCHAR" />
     </resultMap>
@@ -20,5 +23,15 @@
             and star_id = #{starId}
         </if>
     </select>
+
+    <update id="updateChapter" parameterType="Map">
+      update star
+      set
+        chapter_id = #{chapterId},
+        chapter_name = #{chapterName}
+      where
+        user_id = #{userId}
+        and star_code = #{starCode}
+    </update>
 
 </mapper>

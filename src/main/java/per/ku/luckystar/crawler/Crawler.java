@@ -51,20 +51,17 @@ public class Crawler {
         return list;
     }
 
-    public static Map<String, String> qryLatestComicChapter(String comicId) {
-        Map<String, String> map = new HashMap();
-
+    public static String qryLatestComicChapter(String comicId) {
         String url = "https://comic.mkzcdn.com/chapter/?comic_id=" + comicId;
         String data = HttpTool.getHttpStr(url);
         JSONObject jsonObject = JSONObject.parseObject(data);
         if (jsonObject.get("code").equals("200")) {
             JSONArray datas = jsonObject.getJSONArray("data");
             JSONObject latestChapter = (JSONObject) datas.get(datas.size()-1);
-            map.put("chapterId", (String) latestChapter.get("chapter_id"));
-            map.put("title", (String) latestChapter.get("title"));
+            return (String) latestChapter.get("title");
         }
 
-        return map;
+        return null;
     }
 
     public static Map<String, Object> qryChapterImages(String comicId, String chapterId) {
@@ -84,6 +81,7 @@ public class Crawler {
         Map<String, Object> map = new HashMap<>();
         map.put("data", list);
         map.put("chapterId", chapterId);
+        map.put("chapterName", document.getElementsByClass("last-crumb").get(0).text());
         return map;
     }
 
@@ -100,6 +98,7 @@ public class Crawler {
 
         Map<String, Object> map = qryChapterImages(comicId, beforeChapterId);
         map.put("chapterName", beforeChapterName);
+        map.put("chapterId", beforeChapterId);
         return map;
     }
 
@@ -117,6 +116,7 @@ public class Crawler {
 
         Map<String, Object> map = qryChapterImages(comicId, afterChapterId);
         map.put("chapterName", afterChapterName);
+        map.put("chapterId", afterChapterId);
         return map;
     }
 
