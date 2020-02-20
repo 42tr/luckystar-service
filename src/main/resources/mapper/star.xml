@@ -17,10 +17,13 @@
         from star
         where 1=1
         <if test="starName!=null and starName!=''">
-            and star_name = #{starName}
+          and star_name = #{starName}
         </if>
-        <if test="starId!=null and starId!=0">
-            and star_id = #{starId}
+        <if test="userId!=null">
+          and user_id = #{userId}
+        </if>
+        <if test="starCode!=null">
+          and star_code = #{starCode}
         </if>
     </select>
 
@@ -33,5 +36,18 @@
         user_id = #{userId}
         and star_code = #{starCode}
     </update>
+    
+    <delete id="cancelStar" parameterType="Map">
+        delete from star
+        where
+          user_id = #{userId}
+          and star_code = #{starCode}
+    </delete>
+    
+    <insert id="addStar" parameterType="Map">
+        insert into star
+        (user_id, star_code, star_name)
+        values(#{userId}, #{starCode}, #{starName})
+    </insert>
 
 </mapper>

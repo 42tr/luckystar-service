@@ -21,14 +21,7 @@ public class TokenInterceptor implements HandlerInterceptor {
         System.out.println("=============呜呜啦啦，进入拦截器了=================================");
 
         String token = request.getHeader("token");
-        System.out.println(token + "[**token]");
-//        System.out.println(token);
-//        String Accept = request.getHeader("Accept");
-//        System.out.println(Accept);
-        Map map = request.getParameterMap();
-//        request.get
-//        return loginService.isLoginStatus(token);
-        return true;
+        return loginService.isLoginStatus(token);
     }
 
     //请求处理后，渲染ModelAndView前调用

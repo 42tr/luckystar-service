@@ -12,4 +12,8 @@ public interface StarMapper {
     List<Star> qryStar(Star star);
 
     int updateChapter(Star star);
+
+    int cancelStar(Star star);
+
+    int addStar(Star star);
 }

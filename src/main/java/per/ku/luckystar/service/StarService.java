@@ -11,4 +11,6 @@ public interface StarService {
     List<Map<String, String>> qryStars(Integer userId);
 
     void updateChapter(Star star);
+
+    String starComic(Integer userId, String starId, String starName);
 }

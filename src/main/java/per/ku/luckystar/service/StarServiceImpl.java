@@ -4,11 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import per.ku.luckystar.crawler.Crawler;
-import per.ku.luckystar.mybatis.dao.HistoryStarMapper;
 import per.ku.luckystar.mybatis.dao.StarMapper;
-import per.ku.luckystar.mybatis.entity.HistoryStar;
 import per.ku.luckystar.mybatis.entity.Star;
-import per.ku.luckystar.mybatis.entity.User;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,7 +19,7 @@ public class StarServiceImpl implements StarService {
     private StarMapper starMapper;
 
     @Override
-    public Integer qryStarId(){
+    public Integer qryStarId() {
         Star star = new Star();
         star.setStarName("longzu");
         star.setStarId(2);
@@ -49,8 +46,27 @@ public class StarServiceImpl implements StarService {
     }
 
     @Override
-    public void updateChapter(Star star){
+    public void updateChapter(Star star) {
         starMapper.updateChapter(star);
+    }
+
+    @Override
+    public String starComic(Integer userId, String starCode, String starName) {
+        Star star = new Star();
+        star.setUserId(userId);
+        star.setStarCode(starCode);
+        star.setStarName(starName);
+        boolean isExist =  starMapper.qryStar(star).size() > 0;
+        if (isExist) {
+            // delete
+            starMapper.cancelStar(star);
+            return "取消收藏成功";
+        } else {
+            //add
+            starMapper.addStar(star);
+            return "收藏成功";
+        }
+
     }
 
 

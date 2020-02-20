@@ -84,4 +84,12 @@ public class StarController {
         starService.updateChapter(star);
     }
 
+    @GetMapping("starComic")
+    public String starComic(HttpServletRequest request, String comicId, String comicName) {
+        Integer userId = getUserId(request);
+        if (userId==null)
+            return "请先登录";
+        return starService.starComic(userId, comicId, comicName);
+    }
+
 }

@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS `star`(
    `chapter_id` VARCHAR(20),
    `chapter_name` VARCHAR(40),
    `star_name` VARCHAR(100) NOT NULL,
-   `star_source` VARCHAR(45) NOT NULL,
+   `star_source` VARCHAR(45),
    PRIMARY KEY ( `star_id` )
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
