@@ -40,9 +40,6 @@ public class LoginController {
         String token = CommonUtil.generateToken(userCode);
         userInfo.setToken(token);
         String userName = loginService.login(userInfo);
-        if (userName == null) {
-            throw new LuckystarException(ResultEnum.LOGIN_ERROR);
-        }
 
         Map<String, String> map = new HashMap<>();
         map.put("token", token);

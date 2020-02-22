@@ -23,15 +23,28 @@ public class LoginServiceImpl implements LoginService {
             User user = new User();
             user.setUserCode(userInfo.getUserCode());
             user.setPassword(userInfo.getPassword());
-            user = userMapper.qryUser(user);
-            if (user != null) {
-                user.setPassword(null);
-                redisUtil.set(userInfo.getToken(), user, 2 * 60 * 60);
+            User loginUser = userMapper.qryUser(user);
+            if (loginUser != null) {
+                loginUser.setPassword(null);
+                redisUtil.set(userInfo.getToken(), loginUser, 2 * 60 * 60);
                 return user.getUserName();
+            } else {
+                User qryUser = new User();
+                qryUser.setUserCode(user.getUserCode());
+                if (userMapper.qryUser(qryUser)==null) {
+                    user.setUserName(user.getUserCode());
+                    userMapper.create(user);
+                    loginUser = userMapper.qryUser(user);
+                    if (loginUser!=null) {
+                        redisUtil.set(userInfo.getToken(), loginUser, 2* 60 * 60);
+                        return user.getUserName();
+                    }
+                }
             }
-            return null;
+
+            throw new LuckystarException(ResultEnum.LOGIN_ERROR);
         } catch (Exception e) {
-            return null;
+            throw new LuckystarException(ResultEnum.LOGIN_ERROR);
         }
     }
 
