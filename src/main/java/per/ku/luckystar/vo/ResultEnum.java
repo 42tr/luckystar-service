@@ -5,7 +5,9 @@ public enum ResultEnum {
     SUCCESS(0, "成功"),
     UNKNOWN_ERROR(-1, "未知错误"),
     NOT_LOGIN(-2, "请先登录"),
-    LOGIN_ERROR(-3, "账号或密码错误")
+    LOGIN_ERROR(-3, "账号或密码错误"),
+    LAST_CHAPTER(-4001, "该章为最后一章"),
+    FIRST_CHAPTER(-4002, "该章为第一章")
     ;
     private Integer code;
     private String msg;

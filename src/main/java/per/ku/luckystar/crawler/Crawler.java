@@ -6,6 +6,8 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
+import per.ku.luckystar.exception.LuckystarException;
+import per.ku.luckystar.vo.ResultEnum;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -95,6 +97,8 @@ public class Crawler {
             beforeChapterId = stringStringMap.get("chapterId");
             beforeChapterName = stringStringMap.get("title");
         }
+        if (beforeChapterId==null)
+            throw new LuckystarException(ResultEnum.FIRST_CHAPTER);
 
         Map<String, Object> map = qryChapterImages(comicId, beforeChapterId);
         map.put("chapterName", beforeChapterName);
@@ -113,6 +117,8 @@ public class Crawler {
             }
             beforeChapterId = stringStringMap.get("chapterId");
         }
+        if (afterChapterId==null)
+            throw new LuckystarException(ResultEnum.LAST_CHAPTER);
 
         Map<String, Object> map = qryChapterImages(comicId, afterChapterId);
         map.put("chapterName", afterChapterName);
