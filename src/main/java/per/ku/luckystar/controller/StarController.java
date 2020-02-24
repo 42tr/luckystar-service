@@ -9,9 +9,9 @@ import per.ku.luckystar.mybatis.entity.Star;
 import per.ku.luckystar.mybatis.entity.User;
 import per.ku.luckystar.service.LoginService;
 import per.ku.luckystar.service.StarService;
+import per.ku.luckystar.tool.RedisUtil;
 
 import javax.servlet.http.HttpServletRequest;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -22,6 +22,8 @@ public class StarController {
     private StarService starService;
     @Autowired
     private LoginService loginService;
+    @Autowired
+    private RedisUtil redisUtil;
 
     @GetMapping("qryChapter")
     public List<Map<String, String>> qryChapter(String comicId, String starSourceCode) {
@@ -30,26 +32,48 @@ public class StarController {
 
     @GetMapping("qryComicChapter")
     public List<Map<String, String>> qryComicChapter(String comicId, String starSourceCode) {
-        return Crawler.qryComicChapter(comicId, starSourceCode);
+        String cacheName = "COMIC_CHAPTER_" + comicId + "_" + starSourceCode;
+        List<Map<String, String>> comicChapter = (List<Map<String, String>>) redisUtil.get(cacheName);
+        if (comicChapter==null) {
+            comicChapter = Crawler.qryComicChapter(comicId, starSourceCode);
+            redisUtil.set(cacheName, comicChapter, 60*60);
+        }
+
+        return comicChapter;
     }
 
     @GetMapping("qryChapterImages")
     public Map<String, Object> qryChapterImages(HttpServletRequest request, String comicId, String chapterId, String starSourceCode) {
-        Map<String, Object> map = Crawler.qryChapterImages(comicId, chapterId, starSourceCode);
+        String cacheName = "CHAPTER_IMAGES_" + comicId + "_" + chapterId + "_" + starSourceCode;
+        Map<String, Object> map = (Map<String, Object>) redisUtil.get(cacheName);
+        if (map==null) {
+            map = Crawler.qryChapterImages(comicId, chapterId, starSourceCode);
+            redisUtil.set(cacheName, map);
+        }
         updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"), starSourceCode);
         return map;
     }
 
     @GetMapping("qryChapterImagesBefore")
     public Map<String, Object> qryChapterImagesBefore(HttpServletRequest request, String comicId, String chapterId, String starSourceCode) {
-        Map<String, Object> map = Crawler.qryChapterImagesBefore(comicId, chapterId, starSourceCode);
+        String cacheName = "CHAPTER_IMAGES_BEFORE" + comicId + "_" + chapterId + "_" + starSourceCode;
+        Map<String, Object> map = (Map<String, Object>) redisUtil.get(cacheName);
+        if (map==null) {
+            map = Crawler.qryChapterImagesBefore(comicId, chapterId, starSourceCode);
+            redisUtil.set(cacheName, map);
+        }
         updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"), starSourceCode);
         return map;
     }
 
     @GetMapping("qryChapterImagesAfter")
     public Map<String, Object> qryChapterImagesAfter(HttpServletRequest request, String comicId, String chapterId, String starSourceCode) {
-        Map<String, Object> map = Crawler.qryChapterImagesAfter(comicId, chapterId, starSourceCode);
+        String cacheName = "CHAPTER_IMAGES_AFTER" + comicId + "_" + chapterId + "_" + starSourceCode;
+        Map<String, Object> map = (Map<String, Object>) redisUtil.get(cacheName);
+        if (map==null) {
+            map = Crawler.qryChapterImagesAfter(comicId, chapterId, starSourceCode);
+            redisUtil.set(cacheName, map);
+        }
         updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"), starSourceCode);
         return map;
     }

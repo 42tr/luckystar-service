@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 import per.ku.luckystar.crawler.Crawler;
 import per.ku.luckystar.mybatis.dao.StarMapper;
 import per.ku.luckystar.mybatis.entity.Star;
+import per.ku.luckystar.tool.RedisUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -17,6 +18,8 @@ import java.util.Map;
 public class StarServiceImpl implements StarService {
     @Autowired
     private StarMapper starMapper;
+    @Autowired
+    private RedisUtil redisUtil;
 
     @Override
     public Integer qryStarId() {
@@ -39,7 +42,12 @@ public class StarServiceImpl implements StarService {
             map.put("starCode", s.getStarCode());
             map.put("chapterId", s.getChapterId());
             map.put("chapterName", s.getChapterName());
-            map.put("latestChapterName", Crawler.qryLatestComicChapter(s.getStarCode(), s.getStarSourceCode()));
+            String latestChapterName = (String) redisUtil.get("LATEST_CHAPTER_" + s.getStarCode());
+            if (latestChapterName == null) {
+                latestChapterName = Crawler.qryLatestComicChapter(s.getStarCode(), s.getStarSourceCode());
+                redisUtil.set("LATEST_CHAPTER_" + s.getStarCode(), latestChapterName, 60*60);
+            }
+            map.put("latestChapterName", latestChapterName);
             map.put("starSource", s.getStarSource());
             map.put("starSourceCode", s.getStarSourceCode());
             list.add(map);
