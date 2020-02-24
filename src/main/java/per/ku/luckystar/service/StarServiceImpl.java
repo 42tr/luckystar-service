@@ -46,7 +46,7 @@ public class StarServiceImpl implements StarService {
             String latestChapterName = String.valueOf(redisUtil.get(cacheName));
             if (latestChapterName == "null") {
                 latestChapterName = Crawler.qryLatestComicChapter(s.getStarCode(), s.getStarSourceCode());
-                redisUtil.set(cacheName, 60*60);
+                redisUtil.set(cacheName, latestChapterName, 60*60);
             }
             map.put("latestChapterName", latestChapterName);
             map.put("starSource", s.getStarSource());
