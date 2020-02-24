@@ -27,7 +27,14 @@ public class StarController {
 
     @GetMapping("qryChapter")
     public List<Map<String, String>> qryChapter(String comicId, String starSourceCode) {
-        return Crawler.qryComicChapter(comicId, starSourceCode);
+        String cacheName = "COMIC_CHAPTER_" + comicId + "_" + starSourceCode;
+        List<Map<String, String>> comicChapter = (List<Map<String, String>>) redisUtil.get(cacheName);
+        if (comicChapter==null) {
+            comicChapter = Crawler.qryComicChapter(comicId, starSourceCode);
+            redisUtil.set(cacheName, comicChapter, 60*60);
+        }
+
+        return comicChapter;
     }
 
     @GetMapping("qryComicChapter")
