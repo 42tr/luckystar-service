@@ -32,7 +32,8 @@
       update star
       set
         chapter_id = #{chapterId},
-        chapter_name = #{chapterName}
+        chapter_name = #{chapterName},
+        update_date = CURRENT_TIMESTAMP
       where
         user_id = #{userId}
         and star_code = #{starCode}
