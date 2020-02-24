@@ -147,7 +147,10 @@ public class Crawler {
         Map<String, Object> map = new HashMap<>();
         map.put("data", list);
         map.put("chapterId", chapterId);
-        map.put("chapterName", document.getElementById("mangaTitle").getElementsByTag("a").text());
+        Element title = document.getElementById("mangaTitle");
+        String titleStr = title.text();
+        String comicName = title.getElementsByTag("a").text();
+        map.put("chapterName", titleStr.substring(comicName.length()));
         return map;
     }
 
@@ -214,8 +217,8 @@ public class Crawler {
     public static List<Map<String, String>> searchComic(String comicName) {
         List<Map<String, String>> mkzList = searchComicInMKZ(comicName);
         List<Map<String, String>> alList = searchComicInAL(comicName);
-        mkzList.addAll(alList);
-        return mkzList;
+        alList.addAll(mkzList);
+        return alList;
     }
 
     public static List<Map<String, String>> searchComicInMKZ(String comicName) {
