@@ -24,34 +24,33 @@ public class StarController {
     private LoginService loginService;
 
     @GetMapping("qryChapter")
-    public List<Map<String, String>> qryChapter(String comicId) {
-
-        return Crawler.qryComicChapter(comicId);
+    public List<Map<String, String>> qryChapter(String comicId, String starSourceCode) {
+        return Crawler.qryComicChapter(comicId, starSourceCode);
     }
 
     @GetMapping("qryComicChapter")
-    public List<Map<String, String>> qryComicChapter(String comicId) {
-        return Crawler.qryComicChapter(comicId);
+    public List<Map<String, String>> qryComicChapter(String comicId, String starSourceCode) {
+        return Crawler.qryComicChapter(comicId, starSourceCode);
     }
 
     @GetMapping("qryChapterImages")
-    public Map<String, Object> qryChapterImages(HttpServletRequest request, String comicId, String chapterId) {
-        Map<String, Object> map = Crawler.qryChapterImages(comicId, chapterId);
-        updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"));
+    public Map<String, Object> qryChapterImages(HttpServletRequest request, String comicId, String chapterId, String starSourceCode) {
+        Map<String, Object> map = Crawler.qryChapterImages(comicId, chapterId, starSourceCode);
+        updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"), starSourceCode);
         return map;
     }
 
     @GetMapping("qryChapterImagesBefore")
-    public Map<String, Object> qryChapterImagesBefore(HttpServletRequest request, String comicId, String chapterId) {
-        Map<String, Object> map = Crawler.qryChapterImagesBefore(comicId, chapterId);
-        updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"));
+    public Map<String, Object> qryChapterImagesBefore(HttpServletRequest request, String comicId, String chapterId, String starSourceCode) {
+        Map<String, Object> map = Crawler.qryChapterImagesBefore(comicId, chapterId, starSourceCode);
+        updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"), starSourceCode);
         return map;
     }
 
     @GetMapping("qryChapterImagesAfter")
-    public Map<String, Object> qryChapterImagesAfter(HttpServletRequest request, String comicId, String chapterId) {
-        Map<String, Object> map = Crawler.qryChapterImagesAfter(comicId, chapterId);
-        updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"));
+    public Map<String, Object> qryChapterImagesAfter(HttpServletRequest request, String comicId, String chapterId, String starSourceCode) {
+        Map<String, Object> map = Crawler.qryChapterImagesAfter(comicId, chapterId, starSourceCode);
+        updateChapter(getUserId(request), comicId, (String) map.get("chapterId"), (String) map.get("chapterName"), starSourceCode);
         return map;
     }
 
@@ -75,21 +74,22 @@ public class StarController {
         return user.getUserId();
     }
 
-    private void updateChapter(Integer userId, String starCode, String chapterId, String chapterName) {
+    private void updateChapter(Integer userId, String starCode, String chapterId, String chapterName, String starSourceCode) {
         Star star = new Star();
         star.setUserId(userId);
         star.setStarCode(starCode);
         star.setChapterId(chapterId);
         star.setChapterName(chapterName);
+        star.setStarSourceCode(starSourceCode);
         starService.updateChapter(star);
     }
 
     @GetMapping("starComic")
-    public String starComic(HttpServletRequest request, String comicId, String comicName) {
+    public String starComic(HttpServletRequest request, String comicId, String comicName, String starSource, String starSourceCode) {
         Integer userId = getUserId(request);
         if (userId==null)
             return "请先登录";
-        return starService.starComic(userId, comicId, comicName);
+        return starService.starComic(userId, comicId, comicName, starSource, starSourceCode);
     }
 
 }

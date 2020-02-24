@@ -39,7 +39,9 @@ public class StarServiceImpl implements StarService {
             map.put("starCode", s.getStarCode());
             map.put("chapterId", s.getChapterId());
             map.put("chapterName", s.getChapterName());
-            map.put("latestChapterName", Crawler.qryLatestComicChapter(s.getStarCode()));
+            map.put("latestChapterName", Crawler.qryLatestComicChapter(s.getStarCode(), s.getStarSourceCode()));
+            map.put("starSource", s.getStarSource());
+            map.put("starSourceCode", s.getStarSourceCode());
             list.add(map);
         }
         return list;
@@ -51,11 +53,13 @@ public class StarServiceImpl implements StarService {
     }
 
     @Override
-    public String starComic(Integer userId, String starCode, String starName) {
+    public String starComic(Integer userId, String starCode, String starName, String starSource, String starSourceCode) {
         Star star = new Star();
         star.setUserId(userId);
         star.setStarCode(starCode);
         star.setStarName(starName);
+        star.setStarSource(starSource);
+        star.setStarSourceCode(starSourceCode);
         boolean isExist =  starMapper.qryStar(star).size() > 0;
         if (isExist) {
             // delete

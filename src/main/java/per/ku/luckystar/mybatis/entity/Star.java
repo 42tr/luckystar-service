@@ -11,4 +11,5 @@ public class Star {
     private String chapterName;
     private String starName;
     private String starSource;
+    private String starSourceCode;
 }

@@ -10,6 +10,7 @@
         <result column="chapter_name" property="chapterName" jdbcType="VARCHAR" />
         <result column="star_name" property="starName" jdbcType="VARCHAR" />
         <result column="star_source" property="starSource" jdbcType="VARCHAR" />
+        <result column="star_source_code" property="starSourceCode" jdbcType="VARCHAR" />
     </resultMap>
 
     <select id="qryStar" parameterType="Map" resultMap="StarMap">
@@ -35,6 +36,7 @@
       where
         user_id = #{userId}
         and star_code = #{starCode}
+        and star_source_code = #{starSourceCode}
     </update>
     
     <delete id="cancelStar" parameterType="Map">
@@ -42,12 +44,13 @@
         where
           user_id = #{userId}
           and star_code = #{starCode}
+          and star_source_code = #{starSourceCode}
     </delete>
     
     <insert id="addStar" parameterType="Map">
         insert into star
-        (user_id, star_code, star_name)
-        values(#{userId}, #{starCode}, #{starName})
+        (user_id, star_code, star_name, star_source, star_source_code)
+        values(#{userId}, #{starCode}, #{starName}, #{starSource}, #{starSourceCode})
     </insert>
 
 </mapper>

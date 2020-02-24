@@ -2,10 +2,11 @@ CREATE TABLE IF NOT EXISTS `star`(
    `star_id` INT UNSIGNED AUTO_INCREMENT,
    `user_id` INT NOT NULL,
    `star_code` VARCHAR(20) NOT NULL,
-   `chapter_id` VARCHAR(20),
+   `chapter_id` VARCHAR(100),
    `chapter_name` VARCHAR(40),
    `star_name` VARCHAR(100) NOT NULL,
    `star_source` VARCHAR(45),
+   `star_source_code` VARCHAR(20) NOT NULL,
    PRIMARY KEY ( `star_id` )
 )ENGINE=InnoDB DEFAULT CHARSET=utf8;
 

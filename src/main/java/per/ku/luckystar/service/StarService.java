@@ -12,5 +12,5 @@ public interface StarService {
 
     void updateChapter(Star star);
 
-    String starComic(Integer userId, String starId, String starName);
+    String starComic(Integer userId, String starId, String starName, String starSource, String starSourceCode);
 }
