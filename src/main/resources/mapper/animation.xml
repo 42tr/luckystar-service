@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="per.ku.luckystar.mybatis.dao.AnimationMapper">
+
+    <resultMap type="Animation" id="Animation">
+        <id column="ANIMATION_ID" property="animationId" jdbcType="INTEGER" />
+        <result column="ANIMATION_NAME" property="animationName" jdbcType="VARCHAR" />
+    </resultMap>
+
+    <resultMap type="AnimationChapter" id="AnimationChapter">
+        <id column="ANIMATION_CHAPTER_ID" property="animationChapterId" jdbcType="INTEGER" />
+        <result column="ANIMATION_ID" property="animationId" jdbcType="INTEGER" />
+        <result column="ANIMATION_CHAPTER_INDEX" property="animationChapterIndex" jdbcType="INTEGER" />
+        <result column="ANIMATION_CHAPTER_NAME" property="animationChapterName" jdbcType="VARCHAR" />
+        <result column="SOURCE" property="source" jdbcType="VARCHAR" />
+    </resultMap>
+
+    <select id="qryAnimations" parameterType="Map" resultMap="Animation">
+        SELECT *
+        FROM ANIMATION
+    </select>
+
+    <select id="qryAnimationChapters" parameterType="String" resultMap="AnimationChapter">
+        SELECT *
+        FROM ANIMATION_CHAPTER
+        WHERE
+          ANIMATION_ID = #{animationId}
+        ORDER BY ANIMATION_CHAPTER_INDEX
+    </select>
+
+
+</mapper>

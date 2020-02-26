@@ -261,20 +261,22 @@ public class Crawler {
         String html = HttpTool.getHttpStrByGBK(url, params);
         Document document = Jsoup.parse(html);
         Element element = document.getElementById("dmList");
-        Elements comics = element.getElementsByTag("li");
-        for (Element comic : comics) {
-            Map<String, String> map = new HashMap<>();
-            String href = comic.getElementsByClass("pic").get(0).attr("href");
-            map.put("comicId", CommonUtil.regex(href, "(/manhua/)(\\d+)", 2));
-            Element img = element.getElementsByTag("img").get(0);
-            map.put("src", img.attr("_src"));
-            map.put("name", img.attr("alt"));
-            Element chapter = comic.getElementsByClass("yellow").get(0);
-            map.put("latestChapterId", " ");
-            map.put("latestChapter", chapter.text());
-            map.put("starSource", "阿狸漫画");
-            map.put("starSourceCode", "AL");
-            list.add(map);
+        if (element != null) {
+            Elements comics = element.getElementsByTag("li");
+            for (Element comic : comics) {
+                Map<String, String> map = new HashMap<>();
+                String href = comic.getElementsByClass("pic").get(0).attr("href");
+                map.put("comicId", CommonUtil.regex(href, "(/manhua/)(\\d+)", 2));
+                Element img = element.getElementsByTag("img").get(0);
+                map.put("src", img.attr("_src"));
+                map.put("name", img.attr("alt"));
+                Element chapter = comic.getElementsByClass("yellow").get(0);
+                map.put("latestChapterId", " ");
+                map.put("latestChapter", chapter.text());
+                map.put("starSource", "阿狸漫画");
+                map.put("starSourceCode", "AL");
+                list.add(map);
+            }
         }
 
         return list;
