@@ -11,7 +11,6 @@ import per.ku.luckystar.service.AnimationService;
 import java.util.List;
 
 @RestController
-@CrossOrigin
 public class AnimationController {
     @Autowired
     private AnimationService animationService;

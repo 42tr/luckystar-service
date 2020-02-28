@@ -6,7 +6,6 @@ import org.springframework.web.bind.annotation.RestController;
 import per.ku.luckystar.qrcode.QRCodeUtil;
 
 @RestController
-@CrossOrigin
 public class QRCodeController {
 
     @GetMapping("/getQRCode")
