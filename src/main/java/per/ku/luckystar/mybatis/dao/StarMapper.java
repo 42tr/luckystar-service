@@ -11,6 +11,8 @@ import java.util.List;
 public interface StarMapper {
     List<Star> qryStar(Star star);
 
+    List<Star> qryAllStar();
+
     int updateChapter(Star star);
 
     int cancelStar(Star star);

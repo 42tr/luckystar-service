@@ -12,6 +12,11 @@
         <result column="star_source" property="starSource" jdbcType="VARCHAR" />
         <result column="star_source_code" property="starSourceCode" jdbcType="VARCHAR" />
     </resultMap>
+    
+    <select id="qryAllStar" resultMap="StarMap">
+        select distinct star_code, star_source_code
+        from star
+    </select>
 
     <select id="qryStar" parameterType="Map" resultMap="StarMap">
         select *
