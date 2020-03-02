@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="per.ku.luckystar.mybatis.dao.StudyMaterialMapper">
+
+    <resultMap type="StudyMaterialClassification" id="StudyMaterialClassification">
+        <id column="CLASS_ID" property="classId" jdbcType="INTEGER" />
+        <result column="CLASS_NAME" property="className" jdbcType="VARCHAR" />
+    </resultMap>
+    
+    <resultMap id="StudyMaterialTitle" type="StudyMaterialTitle">
+        <id column="TITLE_ID" property="titleId" jdbcType="INTEGER" />
+        <result column="TITLE_NAME" property="titleName" jdbcType="VARCHAR" />
+    </resultMap>
+    
+    <resultMap id="StudyMaterialContent" type="StudyMaterialContent">
+        <id column="CONTENT_ID" property="contentId" jdbcType="INTEGER" />
+        <result column="CONTENT_CONTENT" property="contentContent" jdbcType="VARCHAR" />
+        <result column="CONTENT_IMG_URL" property="contentImgUrl" jdbcType="VARCHAR" />
+        <result column="CONTENT_CHOICE" property="contentChoice" jdbcType="VARCHAR" />
+        <result column="CONTENT_CORRECT_CHOICE" property="contentCorrectChoice" jdbcType="VARCHAR" />
+    </resultMap>
+    
+    <select id="qryClassification" resultMap="StudyMaterialClassification">
+        SELECT * FROM STUDY_MATERIAL_CLASSIFICATION
+        ORDER BY CLASS_INDEX
+    </select>
+    
+    <select id="qryTitle" resultMap="StudyMaterialTitle">
+        SELECT * FROM STUDY_MATERIAL_TITLE
+        WHERE CLASS_ID = #{classId}
+        ORDER BY TITLE_INDEX
+    </select>
+    
+    <select id="qryContent" resultMap="StudyMaterialContent">
+        SELECT * FROM STUDY_MATERIAL_CONTENT
+        WHERE TITLE_ID = #{titleId}
+        ORDER BY CONTENT_INDEX
+    </select>
+
+</mapper>
