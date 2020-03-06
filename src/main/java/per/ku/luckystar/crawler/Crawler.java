@@ -28,20 +28,35 @@ public class Crawler {
         return map;
     }
 
-    public static void main(String[] args) {
-        Map<String, String> map = getLongzuLatestChapter();
-        System.out.println(map.get("chapter"));
-        System.out.println(map.get("href"));
-    }
-
     public static List<Map<String, String>> qryComicChapter(String comicId, String starSource) {
         if (starSource.equals("MKZ")) {
             return qryComicChapterInMKZ(comicId);
         } else if (starSource.equals("AL")) {
             return qryComicChapterInAL(comicId);
+        } if (starSource.equals("MZDM")) {
+            return qryComicChapterInMZDM(comicId);
         }
 
         return null;
+    }
+
+
+    public static List<Map<String, String>> qryComicChapterInMZDM(String comicId) {
+        List<Map<String, String>> list = new ArrayList<>();
+
+        String url = "https://manhua.fzdm.com/" + comicId;
+        String html = HttpTool.getHttpStr(url);
+        Document document = Jsoup.parse(html);
+        Elements chapters = document.getElementsByClass("pure-u-1-2");
+        for (Element chapter : chapters) {
+            Element chapterInfo = chapter.getElementsByTag("a").get(0);
+            Map<String, String> map = new HashMap<>();
+            map.put("chapterId", chapterInfo.attr("href"));
+            map.put("title", chapterInfo.attr("title"));
+            list.add(map);
+        }
+
+        return list;
     }
 
     public static List<Map<String, String>> qryComicChapterInAL(String comicId) {
@@ -86,8 +101,18 @@ public class Crawler {
             return qryLatestComicChapterInMKZ(comicId);
         } else if (starSourceCode.equals("AL")) {
             return qryLatestComicChapterInAL(comicId);
+        } else if (starSourceCode.equals("MZDM")) {
+            return qryLatestComicChapterInMZDM(comicId);
         }
         return null;
+    }
+
+    public static String qryLatestComicChapterInMZDM(String comicId) {
+        String url = "https://manhua.fzdm.com/" + comicId;
+        String html = HttpTool.getHttpStr(url);
+        Document document = Jsoup.parse(html);
+        Element chapter = document.getElementsByClass("pure-u-1-2").get(0);
+        return chapter.attr("href");
     }
 
     public static String qryLatestComicChapterInAL(String comicId) {
@@ -118,9 +143,45 @@ public class Crawler {
             return qryChapterImagesInMKZ(comicId, chapterId);
         } else if (starSourceCode.equals("AL")) {
             return qryChapterImagesInAL(comicId, chapterId);
+        } else if (starSourceCode.equals("MZDM")) {
+            return qryChapterImagesInMZDM(comicId, chapterId);
         }
 
         return null;
+    }
+
+    public static Map<String, Object> qryChapterImagesInMZDM(String comicId, String chapterId) {
+        String url = "https://manhua.fzdm.com/" + comicId + chapterId;
+        String suffix = "";
+        int id = 0;
+
+        List<Map<String, String>> list = new ArrayList<>();
+        a:
+        while (true) {
+            String html = HttpTool.getHttpStr(url + suffix);
+            Document document = Jsoup.parse(html);
+            Map<String, String> map = new HashMap<>();
+            String imgUrl = "http://" + CommonUtil.regex(html, "(mhss=\")([0-9a-zA-Z./]+)(\")", 2)
+                    + "/" + CommonUtil.regex(html, "(mhurl=\")([0-9a-zA-Z./]+)(\")", 2);
+            System.out.println(imgUrl);
+            map.put("src", imgUrl);
+            map.put("id", String.valueOf(id++));
+            list.add(map);
+            Elements elements = document.getElementsByClass("pure-button-primary");
+            for (Element element : elements) {
+                if (element.text().equals("下一页")) {
+                    suffix = element.attr("href");
+                    continue a;
+                }
+            }
+            break;
+        }
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("data", list);
+        map.put("chapterId", chapterId);
+        map.put("chapterName", chapterId);
+        return map;
     }
 
     public static Map<String, Object> qryChapterImagesInAL(String comicId, String chapterId) {
@@ -281,5 +342,6 @@ public class Crawler {
 
         return list;
     }
+
 
 }
