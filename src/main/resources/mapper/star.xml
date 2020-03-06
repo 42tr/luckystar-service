@@ -59,4 +59,26 @@
         values(#{userId}, #{starCode}, #{starName}, #{starSource}, #{starSourceCode})
     </insert>
 
+    <resultMap type="LatestChapter" id="LatestChapter">
+        <result column="NAME" property="name" jdbcType="VARCHAR" />
+        <result column="CODE" property="code" jdbcType="VARCHAR" />
+        <result column="LATEST_CHAPTER" property="latestChapter" jdbcType="VARCHAR" />
+    </resultMap>
+    
+    <select id="qryLatestChapter" resultMap="LatestChapter">
+        SELECT * FROM LATEST_CHAPTER
+    </select>
+    
+    <insert id="insertLatestChapter" parameterType="Map">
+      INSERT INTO LATEST_CHAPTER
+      (NAME, CODE, LATEST_CHAPTER)
+      VALUES (#{name}, #{code}, #{latestChapter})
+    </insert>
+
+    <update id="updateLatestChapter" parameterType="Map">
+        UPDATE LATEST_CHAPTER
+        SET LATEST_CHAPTER = #{latestChapter}
+        WHERE NAME = #{name}
+    </update>
+
 </mapper>

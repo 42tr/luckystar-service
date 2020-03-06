@@ -33,15 +33,15 @@ public class Crawler {
             return qryComicChapterInMKZ(comicId);
         } else if (starSource.equals("AL")) {
             return qryComicChapterInAL(comicId);
-        } if (starSource.equals("MZDM")) {
-            return qryComicChapterInMZDM(comicId);
+        } if (starSource.equals("FZDM")) {
+            return qryComicChapterInFZDM(comicId);
         }
 
         return null;
     }
 
 
-    public static List<Map<String, String>> qryComicChapterInMZDM(String comicId) {
+    public static List<Map<String, String>> qryComicChapterInFZDM(String comicId) {
         List<Map<String, String>> list = new ArrayList<>();
 
         String url = "https://manhua.fzdm.com/" + comicId;
@@ -55,7 +55,7 @@ public class Crawler {
             map.put("title", chapterInfo.attr("title"));
             list.add(map);
         }
-
+        Collections.reverse(list);
         return list;
     }
 
@@ -101,18 +101,18 @@ public class Crawler {
             return qryLatestComicChapterInMKZ(comicId);
         } else if (starSourceCode.equals("AL")) {
             return qryLatestComicChapterInAL(comicId);
-        } else if (starSourceCode.equals("MZDM")) {
-            return qryLatestComicChapterInMZDM(comicId);
+        } else if (starSourceCode.equals("FZDM")) {
+            return qryLatestComicChapterInFZDM(comicId);
         }
         return null;
     }
 
-    public static String qryLatestComicChapterInMZDM(String comicId) {
+    public static String qryLatestComicChapterInFZDM(String comicId) {
         String url = "https://manhua.fzdm.com/" + comicId;
         String html = HttpTool.getHttpStr(url);
         Document document = Jsoup.parse(html);
-        Element chapter = document.getElementsByClass("pure-u-1-2").get(0);
-        return chapter.attr("href");
+        Element chapter = document.getElementsByClass("pure-u-1-2").get(0).getElementsByTag("a").get(0);
+        return chapter.attr("title");
     }
 
     public static String qryLatestComicChapterInAL(String comicId) {
@@ -143,14 +143,14 @@ public class Crawler {
             return qryChapterImagesInMKZ(comicId, chapterId);
         } else if (starSourceCode.equals("AL")) {
             return qryChapterImagesInAL(comicId, chapterId);
-        } else if (starSourceCode.equals("MZDM")) {
-            return qryChapterImagesInMZDM(comicId, chapterId);
+        } else if (starSourceCode.equals("FZDM")) {
+            return qryChapterImagesInFZDM(comicId, chapterId);
         }
 
         return null;
     }
 
-    public static Map<String, Object> qryChapterImagesInMZDM(String comicId, String chapterId) {
+    public static Map<String, Object> qryChapterImagesInFZDM(String comicId, String chapterId) {
         String url = "https://manhua.fzdm.com/" + comicId + chapterId;
         String suffix = "";
         int id = 0;
