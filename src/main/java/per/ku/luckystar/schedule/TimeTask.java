@@ -54,9 +54,4 @@ public class TimeTask {
             }
         }
     }
-
-    @Scheduled(fixedRate = 1000 * 6)
-    public void test() {
-        System.out.println(new Date());
-    }
 }

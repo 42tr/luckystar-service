@@ -9,6 +9,8 @@ import org.springframework.scheduling.config.ScheduledTaskRegistrar;
 import java.lang.reflect.Method;
 import java.util.concurrent.Executors;
 
+// 解决服务器上定时任务只执行一次问题
+// 原因为默认情况 Schedule 是单线程
 @Configuration
 public class ScheduleConfig implements SchedulingConfigurer {
     @Override
