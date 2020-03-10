@@ -11,6 +11,7 @@ import per.ku.luckystar.tool.EmailUtil;
 import per.ku.luckystar.tool.RedisUtil;
 
 import java.security.GeneralSecurityException;
+import java.util.Date;
 import java.util.List;
 
 @Component
@@ -52,5 +53,10 @@ public class TimeTask {
 
             }
         }
+    }
+
+    @Scheduled(fixedRate = 1000 * 15)
+    public void test() {
+        System.out.println(new Date());
     }
 }
