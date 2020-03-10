@@ -50,12 +50,12 @@ public class TimeTask {
             try {
                 EmailUtil.sendMail(acceptor, title, content);
             } catch (GeneralSecurityException e) {
-
+                System.out.println(e.getMessage());
             }
         }
     }
 
-    @Scheduled(fixedRate = 1000 * 15)
+    @Scheduled(fixedRate = 1000 * 6)
     public void test() {
         System.out.println(new Date());
     }
