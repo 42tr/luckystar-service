@@ -22,7 +22,7 @@ public class TimeTask {
     @Autowired
     private RedisUtil redisUtil;
 
-    @Scheduled(cron = "0 0/30 * * * ? ")
+    @Scheduled(cron = "0 0/30 * * * ?")
     public void qryLatestChapter() {
         log.info("----------------- TIME SCHEDULE START -----------------");
         List<LatestChapter> latestChapters = starMapper.qryLatestChapter();
