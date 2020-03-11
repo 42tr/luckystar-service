@@ -1,5 +1,6 @@
 package per.ku.luckystar.schedule;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -11,9 +12,9 @@ import per.ku.luckystar.tool.EmailUtil;
 import per.ku.luckystar.tool.RedisUtil;
 
 import java.security.GeneralSecurityException;
-import java.util.Date;
 import java.util.List;
 
+@Slf4j
 @Component
 public class TimeTask {
     @Autowired
@@ -21,8 +22,9 @@ public class TimeTask {
     @Autowired
     private RedisUtil redisUtil;
 
-    @Scheduled(fixedRate = 1000 * 60 * 30)
+    @Scheduled(cron = "0 0/30 * * * ? ")
     public void qryLatestChapter() {
+        log.info("----------------- TIME SCHEDULE START -----------------");
         List<LatestChapter> latestChapters = starMapper.qryLatestChapter();
 
         List<Star> stars = starMapper.qryAllStar();
@@ -50,8 +52,14 @@ public class TimeTask {
             try {
                 EmailUtil.sendMail(acceptor, title, content);
             } catch (GeneralSecurityException e) {
-                System.out.println(e.getMessage());
+                log.error(e.getMessage());
             }
         }
+        log.info("----------------- TIME SCHEDULE END -----------------");
+    }
+
+    @Scheduled(cron = "0 0/25 * * * ?")
+    public void test(){
+        log.info("***************** TIME SCHEDULE TEST *****************");
     }
 }

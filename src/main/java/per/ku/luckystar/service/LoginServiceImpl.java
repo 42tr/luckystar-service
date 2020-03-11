@@ -17,6 +17,9 @@ public class LoginServiceImpl implements LoginService {
     @Autowired
     private RedisUtil redisUtil;
 
+    private static Integer EFFECT_TIME = 24 * 60 * 60;
+    private static Integer RESET_TIME = 12 * 60 * 60;
+
     @Override
     public String login(UserInfo userInfo) {
         try {
@@ -26,7 +29,7 @@ public class LoginServiceImpl implements LoginService {
             User loginUser = userMapper.qryUser(user);
             if (loginUser != null) {
                 loginUser.setPassword(null);
-                redisUtil.set(userInfo.getToken(), loginUser, 2 * 60 * 60);
+                redisUtil.set(userInfo.getToken(), loginUser, EFFECT_TIME);
                 return user.getUserName();
             } else {
                 User qryUser = new User();
@@ -36,7 +39,7 @@ public class LoginServiceImpl implements LoginService {
                     userMapper.create(user);
                     loginUser = userMapper.qryUser(user);
                     if (loginUser!=null) {
-                        redisUtil.set(userInfo.getToken(), loginUser, 2* 60 * 60);
+                        redisUtil.set(userInfo.getToken(), loginUser, EFFECT_TIME);
                         return user.getUserName();
                     }
                 }
@@ -70,9 +73,9 @@ public class LoginServiceImpl implements LoginService {
         if (expire == -2) {
             throw new LuckystarException(ResultEnum.NOT_LOGIN);
         }
-        // 如果小于半小时则重新赋值为2小时
-        if (expire < 30 * 60) {
-            redisUtil.setExpire(token, 2 * 60 * 60);
+        // 小于重置时间则重置
+        if (expire < RESET_TIME) {
+            redisUtil.setExpire(token, EFFECT_TIME);
         }
         return true;
     }
