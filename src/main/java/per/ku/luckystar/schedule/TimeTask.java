@@ -25,14 +25,21 @@ public class TimeTask {
     @Scheduled(cron = "0 0/30 * * * ?")
     public void qryLatestChapter() {
         log.info("----------------- TIME SCHEDULE START -----------------");
+        log.info("(((qryLatestChapter START)))");
         List<LatestChapter> latestChapters = starMapper.qryLatestChapter();
+        log.info("(((qryLatestChapter END)))");
 
+        log.info("(((qryAllStar START)))");
         List<Star> stars = starMapper.qryAllStar();
+        log.info("(((qryAllStar END)))");
         String updateComic = "";
         for (Star star : stars) {
             String cacheName = "LATEST_CHAPTER_" + star.getStarCode() + "_" + star.getStarSourceCode();
+            log.info(cacheName);
             String latestChapterName = Crawler.qryLatestComicChapter(star.getStarCode(), star.getStarSourceCode());
+            log.info("(((SET REDIS START)))");
             redisUtil.set(cacheName, latestChapterName, 60 * 60);
+            log.info("(((SET REDIS END)))");
             for (LatestChapter latestChapter : latestChapters) {
                 if (!latestChapter.getCode().equals(star.getStarCode())) {
                     continue;
@@ -41,7 +48,9 @@ public class TimeTask {
                     updateComic += updateComic.length() == 0 ? "" : "、";
                     updateComic += latestChapter.getName();
                     latestChapter.setLatestChapter(latestChapterName);
+                    log.info("(((updateLatestChapter START)))");
                     starMapper.updateLatestChapter(latestChapter);
+                    log.info("(((updateLatestChapter END)))");
                 }
             }
         }
@@ -56,10 +65,5 @@ public class TimeTask {
             }
         }
         log.info("----------------- TIME SCHEDULE END -----------------");
-    }
-
-    @Scheduled(cron = "0 0/25 * * * ?")
-    public void test(){
-        log.info("***************** TIME SCHEDULE TEST *****************");
     }
 }
