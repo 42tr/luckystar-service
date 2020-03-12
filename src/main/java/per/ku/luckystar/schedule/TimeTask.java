@@ -36,7 +36,14 @@ public class TimeTask {
         for (Star star : stars) {
             String cacheName = "LATEST_CHAPTER_" + star.getStarCode() + "_" + star.getStarSourceCode();
             log.info(cacheName);
-            String latestChapterName = Crawler.qryLatestComicChapter(star.getStarCode(), star.getStarSourceCode());
+            String latestChapterName;
+            try {
+                latestChapterName = Crawler.qryLatestComicChapter(star.getStarCode(), star.getStarSourceCode());
+            } catch (Exception e) {
+                log.error("~~~~~~~~ ERROR CRAWLER ~~~~~~~~");
+                continue;
+            }
+
             log.info("(((SET REDIS START)))");
             redisUtil.set(cacheName, latestChapterName, 60 * 60);
             log.info("(((SET REDIS END)))");

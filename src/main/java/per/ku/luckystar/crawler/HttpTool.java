@@ -6,6 +6,8 @@ import java.net.MalformedURLException;
 import java.net.URL;
 
 public class HttpTool {
+    private static Integer TIMEOUT = 60 * 1000;
+
     public static String getHttpStr(String url) {
         try {
             URL realUrl = new URL(url);
@@ -15,6 +17,8 @@ public class HttpTool {
             connection.setRequestProperty("user-agent",
                     "Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1;SV1)");
             // 建立实际的连接
+            connection.setConnectTimeout(TIMEOUT);// 连接主机的超时时间
+            connection.setReadTimeout(TIMEOUT);// 从主机读取数据的超时时间
             connection.connect();
             //请求成功
             if (connection.getResponseCode() == 200) {
@@ -47,6 +51,8 @@ public class HttpTool {
             connection.setRequestProperty("user-agent",
                     "Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1;SV1)");
             // 建立实际的连接
+            connection.setConnectTimeout(TIMEOUT);// 连接主机的超时时间
+            connection.setReadTimeout(TIMEOUT);// 从主机读取数据的超时时间
             connection.connect();
             //请求成功
             if (connection.getResponseCode() == 200) {
@@ -97,6 +103,8 @@ public class HttpTool {
             connection.setRequestProperty("User-Agent",
                     "ozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.130 Safari/537.36");
             // 连接
+            connection.setConnectTimeout(TIMEOUT);// 连接主机的超时时间
+            connection.setReadTimeout(TIMEOUT);// 从主机读取数据的超时时间
             connection.connect();
             /* 4. 处理输入输出 */
             // 写入参数到请求中
