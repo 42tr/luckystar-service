@@ -25,14 +25,10 @@ public class TimeTask {
     @Scheduled(cron = "0 0/30 * * * ?")
     public void qryLatestChapter() {
         log.info("----------------- TIME SCHEDULE START -----------------");
-        log.info("(((qryLatestChapter START)))");
         List<LatestChapter> latestChapters = starMapper.qryLatestChapter();
-        log.info("(((qryLatestChapter END)))");
 
-        log.info("(((qryAllStar START)))");
         List<Star> stars = starMapper.qryAllStar();
-        log.info("(((qryAllStar END)))");
-        String updateComic = "";
+        StringBuilder updateComic = new StringBuilder();
         for (Star star : stars) {
             String cacheName = "LATEST_CHAPTER_" + star.getStarCode() + "_" + star.getStarSourceCode();
             log.info(cacheName);
@@ -44,29 +40,24 @@ public class TimeTask {
                 continue;
             }
 
-            log.info("(((SET REDIS START)))");
             redisUtil.set(cacheName, latestChapterName, 60 * 60);
-            log.info("(((SET REDIS END)))");
             for (LatestChapter latestChapter : latestChapters) {
                 if (!latestChapter.getCode().equals(star.getStarCode())) {
                     continue;
                 }
                 if (!latestChapter.getLatestChapter().equals(latestChapterName)) {
-                    updateComic += updateComic.length() == 0 ? "" : "、";
-                    updateComic += latestChapter.getName();
+                    updateComic.append(updateComic.length() == 0 ? "" : "、").append(latestChapter.getName());
                     latestChapter.setLatestChapter(latestChapterName);
-                    log.info("(((updateLatestChapter START)))");
                     starMapper.updateLatestChapter(latestChapter);
-                    log.info("(((updateLatestChapter END)))");
                 }
             }
         }
         if (updateComic.length() > 0) {
             String acceptor = "1055894396@qq.com";
             String title = "漫画更新啦";
-            String content = updateComic + "已更新";
+            updateComic.append("已更新");
             try {
-                EmailUtil.sendMail(acceptor, title, content);
+                EmailUtil.sendMail(acceptor, title, updateComic.toString());
             } catch (GeneralSecurityException e) {
                 log.error(e.getMessage());
             }
